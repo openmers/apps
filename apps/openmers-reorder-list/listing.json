@@ -1,0 +1,10 @@
+{
+  "publisher": "fuatcangnc",
+  "source": "https://github.com/fuatcangnc/openmers-reorder-list",
+  "version": "1.0.0",
+  "license": "MIT",
+  "about": {
+    "en": "Lists what is running low in your shop. Tick an item once it is ordered, and everyone sees who ordered it.",
+    "tr": "Mağazanızda azalan ürünleri listeler. Sipariş verince işaretlersiniz, kimin sipariş verdiğini herkes görür."
+  }
+}
