@@ -1,0 +1,12 @@
+{
+  "name": "Reorder list",
+  "description": "What is running low, and what is already on order.",
+  "icon": { "glyph": "clipboard", "color": "green" },
+  "permissions": ["stock:read"],
+  "records": ["order"],
+  "functions": {
+    "list": { "file": "list.js" },
+    "mark": { "file": "mark.js" }
+  },
+  "page": { "file": "page.tsx" }
+}
