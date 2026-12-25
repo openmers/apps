@@ -1,0 +1,10 @@
+{
+  "publisher": "openmers",
+  "source": "https://github.com/openmers/openmers/tree/main/apps/admin/src/storeAppExamples/cart-share",
+  "version": "1.0.0",
+  "license": "MIT",
+  "about": {
+    "en": "Shoppers share their cart with one link. Whoever opens it adds everything to their own cart with one press.",
+    "tr": "Müşteriler sepetini tek bağlantıyla paylaşır. Bağlantıyı açan kişi hepsini tek düğmeyle kendi sepetine ekler."
+  }
+}
