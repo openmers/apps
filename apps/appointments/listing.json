@@ -1,0 +1,10 @@
+{
+  "publisher": "openmers",
+  "source": "https://github.com/openmers/openmers/tree/main/apps/admin/src/storeAppExamples/appointments",
+  "version": "1.0.0",
+  "license": "MIT",
+  "about": {
+    "en": "Sell a service with a time. The buyer picks a free one on the product page, the order confirms it and a reminder goes out the day before.",
+    "tr": "Saatli hizmet satın. Alıcı ürün sayfasında boş bir saat seçer, sipariş saati kesinleştirir ve bir gün önce hatırlatma gider."
+  }
+}

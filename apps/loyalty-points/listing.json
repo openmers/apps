@@ -1,0 +1,10 @@
+{
+  "publisher": "openmers",
+  "source": "https://github.com/openmers/openmers/tree/main/apps/admin/src/storeAppExamples/loyalty-points",
+  "version": "1.0.0",
+  "license": "MIT",
+  "about": {
+    "en": "Customers earn points on completed orders and turn them into store credit.",
+    "tr": "Müşteriler tamamlanan siparişlerden puan kazanır, puanı mağaza kredisine çevirir."
+  }
+}
