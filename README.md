@@ -8,9 +8,11 @@ Every folder in `apps/` is one app, exactly as shops get it. Merging a pull requ
 
 Read [How do you publish an app for other shops?](https://docs.openmers.com/develop/publish-apps). In short:
 
-1. Fork this repository and put the files of your app into `apps/<key>`, with a `listing.json`.
-2. For a new version, change the files and raise `version`.
-3. Open a pull request. A check tells you what is wrong, then a person reads the code.
+1. Open [apps.openmers.com/publish](https://apps.openmers.com/publish), connect GitHub, choose the repository of your app and send it.
+2. For a new version, change your repository, raise `version` and send it again.
+3. A pull request opens here by itself. A check tells what is wrong, then a person reads the code.
+
+You can also open the pull request yourself: put the files into `apps/<key>` with a `listing.json`.
 
 An app for your own shop does not belong here: upload its folder in the admin.
 
