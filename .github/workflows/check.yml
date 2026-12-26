@@ -7,6 +7,9 @@ permissions: { contents: read }
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      # nothing but new versions that may do no more than the approved ones
+      updates-only: ${{ steps.apps.outputs.updates-only == 'true' && steps.rest.outputs.same == 'true' }}
     steps:
       - uses: actions/checkout@v4
         with: { path: request, persist-credentials: false }
@@ -24,7 +27,13 @@ jobs:
         with: { node-version: 22 }
       - run: pnpm install --frozen-lockfile
         working-directory: openmers
+      - name: look for changes beside the apps
+        id: rest
+        if: github.event_name == 'pull_request'
+        run: |
+          diff -rq --exclude=.git --exclude=apps request approved && echo same=true >> "$GITHUB_OUTPUT" || true
       - name: check the apps
+        id: apps
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           MAINTAINERS: fuatcangnc,openmers-app-store-bot[bot]
@@ -35,3 +44,19 @@ jobs:
           result=$?
           cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
           exit $result
+
+  # Runs none of the request's files. A request from a fork has no write access and waits for a person.
+  merge:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' && needs.check.outputs.updates-only == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions: { contents: write, pull-requests: write }
+    steps:
+      # exactly the commit that was checked
+      - run: gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$HEAD_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}

@@ -2,7 +2,7 @@
 
 The apps on [apps.openmers.com](https://apps.openmers.com), which shops add in their admin under **Settings → Apps → App store**.
 
-Every folder in `apps/` is one app, exactly as shops get it. Merging a pull request is the approval: the store shows the new state within a few minutes.
+Every folder in `apps/` is one app, exactly as shops get it. Merging a pull request is the approval: the store shows the new state within a few minutes. A new version that may do no more than the approved one is merged by itself once the check passes.
 
 ## Send an app or a new version
 
@@ -10,7 +10,7 @@ Read [How do you publish an app for other shops?](https://docs.openmers.com/deve
 
 1. Open [apps.openmers.com/publish](https://apps.openmers.com/publish), connect GitHub, choose the repository of your app and send it.
 2. For a new version, change your repository, raise `version` and send it again.
-3. A pull request opens here by itself. A check tells what is wrong, then a person reads the code.
+3. A pull request opens here by itself. A check tells what is wrong. A person reads a new app, and a version that asks for something new.
 
 You can also open the pull request yourself: put the files into `apps/<key>` with a `listing.json`.
 
