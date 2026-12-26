@@ -1,7 +1,7 @@
 {
   "publisher": "openmers",
   "source": "https://github.com/openmers/openmers/tree/main/apps/admin/src/storeAppExamples/team-tasks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "about": {
     "en": "A shared to-do list for everyone who works in the shop.",
