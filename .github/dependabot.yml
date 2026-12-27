@@ -1,0 +1,9 @@
+version: 2
+# Requests only: nothing merges by itself.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }
